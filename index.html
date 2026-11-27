@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Website CV profesional dan portofolio pribadi." />
+  <title>CV Profesional | David Purwanto</title>
+  <style>
+    :root {
+      --navy: #14243a;
+      --navy-2: #203852;
+      --gold: #c49a55;
+      --ink: #243247;
+      --muted: #68778a;
+      --paper: #ffffff;
+      --bg: #f3f5f8;
+      --line: #e5eaf0;
+      --soft: #eef2f6;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(20,36,58,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(20,36,58,.96);
+      backdrop-filter: blur(12px); color: white; border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: .04em; font-size: 1rem; }
+    .brand span { color: var(--gold); }
+    .navlinks { display: flex; align-items: center; gap: 23px; font-size: .88rem; color: #d8e0e9; }
+    .navlinks a:hover { color: white; }
+    .nav-cta {
+      background: var(--gold); color: #17283d; padding: 9px 15px; border-radius: 999px;
+      font-weight: 750; font-size: .84rem;
+    }
+    .menu-btn { display: none; border: 1px solid #526176; color: white; background: transparent; border-radius: 9px; padding: 7px 10px; }
+    .container { max-width: 1120px; margin: 34px auto 70px; padding: 0 24px; }
+    .hero {
+      overflow: hidden; position: relative; border-radius: 26px; color: white;
+      background: linear-gradient(120deg, #14243a 0%, #203852 68%, #2b4058 100%);
+      padding: 62px; box-shadow: var(--shadow);
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%;
+      border: 1px solid rgba(196,154,85,.25); right: -110px; top: -145px;
+      box-shadow: 0 0 0 35px rgba(196,154,85,.035), 0 0 0 75px rgba(196,154,85,.025);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow { color: #e1bd82; text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; margin: 15px 0 12px; letter-spacing: -.045em; }
+    .role { color: #e0e7ef; font-size: clamp(1.05rem, 2vw, 1.35rem); margin: 0 0 18px; }
+    .intro { color: #c4cfdb; max-width: 650px; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 19px; border-radius: 999px; font-weight: 750; font-size: .9rem;
+      border: 1px solid transparent; cursor: pointer; transition: .2s ease;
+    }
+    .btn-primary { background: var(--gold); color: #17283d; }
+    .btn-primary:hover { background: #d4ad70; transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(255,255,255,.35); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .layout { display: grid; grid-template-columns:  minmax(0, 1.55fr) minmax(270px, .85fr); gap: 24px; margin-top: 24px; align-items: start; }
+    .main-col, .side-col { display: grid; gap: 24px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: 0 8px 28px rgba(20,36,58,.035); }
+    .section-title { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 1.15rem; color: var(--navy); }
+    .section-title:before { content: ""; width: 4px; height: 23px; border-radius: 5px; background: var(--gold); }
+    .about-text { color: var(--muted); margin: 0; }
+    .timeline { display: grid; gap: 23px; }
+    .timeline-item { position: relative; padding-left: 22px; border-left: 1px solid #dce3eb; }
+    .timeline-item:before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px #f8f2e9; }
+    .item-head { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .item-title { font-weight: 800; color: var(--navy); }
+    .item-date { color: #9a7a49; font-size: .82rem; font-weight: 750; }
+    .item-sub { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+    .item-desc { color: var(--muted); font-size: .91rem; margin: 9px 0 0; }
+    .skill-group + .skill-group { margin-top: 20px; }
+    .skill-label { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .track { height: 7px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+    .fill { height: 100%; width: var(--level); background: linear-gradient(90deg, var(--gold), #dfbd88); border-radius: inherit; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 7px 11px; background: #f2f5f8; color: #526176; border: 1px solid #e7ecf1; border-radius: 999px; font-size: .8rem; font-weight: 650; }
+    .contact-list { display: grid; gap: 14px; }
+    .contact-row { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+    .contact-icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 34px; background: #f5f0e8; border-radius: 10px; color: #9a7137; font-weight: 800; }
+    .contact-row strong { display: block; color: var(--navy); font-size: .78rem; margin-bottom: 1px; }
+    .project { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .project:first-of-type { padding-top: 0; }
+    .project:last-child { border: 0; padding-bottom: 0; }
+    .project p { color: var(--muted); font-size: .9rem; margin: 5px 0 0; }
+    .footer { text-align: center; color: #8491a1; font-size: .82rem; padding: 25px 0 0; }
+    .edit-note { text-align: center; color: #7c8998; font-size: .8rem; margin-top: 15px; }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero { padding: 42px 32px; }
+      .navlinks { display: none; position: absolute; top: 58px; left: 0; right: 0; padding: 18px 24px 22px; background: var(--navy); flex-direction: column; align-items: flex-start; gap: 16px; }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: inline-block; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 14px; margin-top: 18px; }
+      .nav { padding: 12px 16px; }
+      .hero { padding: 34px 23px; border-radius: 20px; }
+      .card { padding: 22px; }
+      .item-head { display: block; }
+      .item-date { display: block; margin-top: 3px; }
+    }
+    /* Back to Top button */
+    .back-to-top {
+      position: fixed; right: 24px; bottom: 24px; z-index: 100;
+      width: 48px; height: 48px; border: 0; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer;
+      background: var(--gold); color: var(--navy); font-size: 1.35rem; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(20,36,58,.22);
+      opacity: 0; visibility: hidden; transform: translateY(12px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: #d4ad70; transform: translateY(-3px); }
+    .back-to-top:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    @media (max-width: 480px) { .back-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; } }
+
+    @media print {
+      body { background: white; }
+      .topbar, .hero-actions, .edit-note { display: none !important; }
+      .container { max-width: none; margin: 0; padding: 0; }
+      .hero { border-radius: 0; box-shadow: none; padding: 32px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .layout { gap: 12px; margin-top: 12px; }
+      .card { box-shadow: none; break-inside: avoid; padding: 18px; }
+      .footer { padding-top: 12px; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#beranda">MY<span>PROFILE</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#tentang">Tentang</a><a href="#pengalaman">Pengalaman</a><a href="#pendidikan">Pendidikan</a>
+        <a href="#keahlian">Keahlian</a><a href="#kontak">Kontak</a>
+        <a class="nav-cta" href="#kontak">Hubungi Saya</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="beranda">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Curriculum Vitae · Portofolio</div>
+        <h1 contenteditable="true">David Purwanto</h1>
+        <p class="role" contenteditable="true">Excell Profesional Administration.</p>
+        <p class="intro" contenteditable="true">Saya adalah individu yang berdedikasi, adaptif, dan berorientasi pada hasil. Memiliki kemampuan komunikasi, pemecahan masalah, serta semangat untuk terus berkembang dan memberikan kontribusi terbaik bagi tim.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#kontak">✉ Hubungi Saya</a>
+          <button class="btn btn-outline" onclick="window.print()">↓ Unduh / Cetak CV</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="main-col">
+        <section class="card" id="tentang">
+          <h2 class="section-title">Tentang Saya</h2>
+          <p class="about-text" contenteditable="true">Tentang Saya
+
+Saya adalah profesional yang memiliki pengalaman di bidang Accounting, Administrasi, Pengolahan Data, dan pengembangan sistem aplikasi bisnis. Memiliki kemampuan analisis yang baik serta terbiasa mengolah data keuangan, melakukan monitoring stok, menyusun laporan, dan menganalisis kinerja operasional perusahaan.
+
+Saya menguasai Microsoft Excel Macro, Power BI, dan AppSheet untuk mengembangkan dashboard, mengotomatisasi proses administrasi, serta membangun aplikasi yang dapat meningkatkan efisiensi dan efektivitas pekerjaan.
+
+Dengan pengalaman di berbagai bidang industri, saya memiliki karakter yang jujur, teliti, bertanggung jawab, adaptif, dan berorientasi pada solusi. Saya senang mempelajari teknologi baru serta menciptakan inovasi yang dapat memberikan nilai tambah bagi perusahaan..</p>
+        </section>
+
+        <section class="card" id="pengalaman">
+          <h2 class="section-title">Pengalaman Kerja</h2>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="item-head"><div class="item-title" contenteditable="true">Wharehouse/ Stock Control </div><div class="item-date" contenteditable="true">2024 – Sekarang</div></div>
+              <div class="item-sub" contenteditable="true">PT Pandawa Food  · Semarang </div>
+    <p>1. Melakukan monitoring stok barang secara berkala.</p>
+    <p>2. Mengolah dan menganalisis data persediaan menggunakan Microsoft Excel.</p>
+    <p>3. Membuat laporan stok dan dashboard monitoring.</p>
+    <p>4. Menganalisis pergerakan dan penggunaan persediaan.</p>
+    <p>5. Mendukung analisis harga pokok produksi (HPP).</p>
+    <p>6. Menyediakan data persediaan untuk kebutuhan laporan dan evaluasi perusahaan.</p>
+            </article>
+            <article class="timeline-item">
+              <div class="item-head"><div class="item-title" contenteditable="true">Data Entry Payroll</div><div class="item-date" contenteditable="true">Februari 2016 – Agustus 2019</div></div>
+              <div class="item-sub" contenteditable="true">Harapan Sawit Lestari ( Cargill) · Kalimantan Barat </div>
+    <p>1. Bertanggung jawab melakukan pengolahan dan administrasi data penggajian karyawan, mulai dari input data absensi, perhitungan penghasilan, hingga proses pembayaran upah kerja. Memastikan data payroll tersusun secara akurat dan sistematis serta membantu manajemen dalam memantau progres operasional perusahaan melalui pembuatan dashboard laporan.</p>
+    <p>2. Melakukan input dan pengolahan data absensi karyawan.</p>
+    <p>3. Mengelola data penghasilan dan komponen penggajian karyawan.</p>
+    <p>4. Mendukung proses perhitungan dan pembayaran upah kerja.</p>
+    <p>5. Melakukan pemeriksaan dan validasi data payroll.</p>
+    <p>6. Membuat laporan administrasi penggajian.</p>
+    <p>7. Membantu membuat dashboard monitoring progres kerja perusahaan untuk kebutuhan pimpinan.</p>
+            </article>
+            </article>
+            <article class="timeline-item">
+              <div class="item-head"><div class="item-title" contenteditable="true">  Accounting</div><div class="item-date" contenteditable="true">2021 – 2023</div></div>
+              <div class="item-sub" contenteditable="true">PT KROMA WARNA INDONESIA · Semarang </div>
+    <p>1. Menyusun dan memeriksa laporan keuangan harian untuk memastikan pencatatan transaksi berjalan akurat dan sesuai.</p>
+    <p>2. Melakukan pencatatan serta monitoring transaksi keuangan perusahaan secara berkala.</p>
+    <p>3. Memantau persediaan barang (stock control) dan melakukan pengecekan kesesuaian data stok.</p>
+    <p>4. Menganalisis perkembangan kinerja perusahaan berdasarkan laporan keuangan dan data operasional.</p>
+    <p>5. Melakukan analisis biaya produksi (Cost of Goods Manufactured / HPP) sebagai bahan evaluasi efisiensi biaya.</p>
+    <p>6. Menyusun rekapitulasi dan laporan keuangan untuk mendukung kebutuhan manajemen dalam pengambilan keputusan.</p>
+    <p>7. Mengolah data menggunakan Microsoft Excel untuk membantu proses analisis dan pelaporan.</p>
+            </article>
+            </article>
+            <article class="timeline-item">
+              <div class="item-head"><div class="item-title" contenteditable="true">Admin P2TL</div><div class="item-date" contenteditable="true">2021 – 2023</div></div>
+              <div class="item-sub" contenteditable="true">PT MEGAWATT JAYA · Semarang </div>
+    <p>1. Melakukan input dan pengolahan data hasil temuan pelanggaran P2TL (Penertiban Pemakaian Tenaga Listrik).</p>
+    <p>2. Memeriksa dan memvalidasi kelengkapan data hasil pemeriksaan petugas lapangan.</p>
+    <p>3. Mengelola administrasi data pelanggan dan dokumentasi hasil temuan pelanggaran.</p>
+    <p>4. Memproses data administrasi terkait perhitungan dan penetapan tagihan susulan atau denda.</p>
+    <p>5. Memantau proses penyelesaian administrasi hingga pembayaran denda oleh pelanggan.</p>
+    <p>6. Menyusun rekapitulasi laporan hasil temuan dan progres penyelesaian P2TL.</p>
+    <p>7. Memastikan data administrasi tersimpan dengan rapi, akurat, dan mudah ditelusuri.</p>
+            </article>
+            </article>
+            <article class="timeline-item">
+              <div class="item-head"><div class="item-title" contenteditable="true">Admin Pajak</div><div class="item-date" contenteditable="true">2021 – 2023</div></div>
+              <div class="item-sub" contenteditable="true">PT Webe Intertirzada ( Kampoeng Semarang) · Semarang</div>
+              <p class="item-desc" contenteditable="true">Bertanggung jawab atas pengelolaan administrasi perpajakan perusahaan, perhitungan berbagai jenis pajak, penyusunan laporan pajak, pemeriksaan dokumen transaksi, serta pengolahan data perpajakan menggunakan Microsoft Excel..</p>
+            </article>
+          </div>
+        </section>
+        
+
+        <section class="card" id="pendidikan">
+          <h2 class="section-title">Pendidikan</h2>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="item-head"><div class="item-title" contenteditable="true">D3 Manajemen Keuangan</div><div class="item-date" contenteditable="true">2017 – 2021</div></div>
+              <div class="item-sub" contenteditable="true">Akademi Manajemen Indonesia ( STIB SEMARANG ) · Semarang</div>
+              <p class="item-desc" contenteditable="true">Lulusan Diploma III (D3) Manajemen Keuangan – Akademi Manajemen Indonesia (sekarang ITBS), dengan IPK 3,64.
+Mahasiswa Terbaik Program D3 Manajemen Keuangan – Tahun 2016.
+Juara Kompetisi Akuntansi Tingkat Jawa Tengah – Tahun 2007.
+Certificate of Achievement atas kontribusi dalam keberhasilan pencapaian Zero Transformation Strategy, periode FY 2016/2017.
+Peserta Workshop Pasar Modal – Tahun 2012.  </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="card" id="portofolio">
+          <h2 class="section-title">Proyek & Pencapaian</h2>
+          <div class="project">
+            <div class="item-title" contenteditable="true">Nama Proyek atau Pencapaian</div>
+            <p contenteditable="true"><div class="project-list">
+    <p>1. Development of Cooperative Accounting & Payroll System</p>
+    <p>2. Development of AppSheet-Based P2TL Application</p>
+    <p>3. Development of Sales Management System</p>
+    <p>4. Excel Macro & Power BI Dashboard Development</p>
+    <p>5. Power Query & AppSheet-Based Stock Monitoring System</p>
+</div>
+          <div class="project">
+            <div class="item-title" contenteditable="true">Sertifikasi / Penghargaan</div>
+            <p contenteditable="true">
+<div class="sertifikasi">
+    <p>1. Best Student of D3 Financial Management – 2016</p>
+    <p>2. Accounting Competition Achievement – Central Java, 2007</p>
+    <p>3. Certificate of Achievement – Zero Transformation Strategy, FY 2016/2017</p>
+    <p>4. Capital Market Workshop – 2012</p>
+</div>
+        </section>
+      </div>
+
+      <aside class="side-col">
+        <section class="card" id="kontak">
+          <h2 class="section-title">Informasi Kontak</h2>
+          <div class="contact-list">
+            <div class="contact-row"><div class="contact-icon">☎</div><div><strong>Telepon / WhatsApp</strong><span contenteditable="true">0812 2551 7442</span></div></div>
+            <div class="contact-row"><div class="contact-icon">@</div><div><strong>Email</strong><span contenteditable="true">Davide.purwanto@gmail.com</span></div></div>
+            <div class="contact-row"><div class="contact-icon">⌖</div><div><strong>Domisili</strong><span contenteditable="true">Sendangguwo Selatan Rt 13/01,Kelurahan Sendangguwo, Kecamatan Tembalang, Semarang,Jawa tengah, Indonesia</span></div></div>
+            <div class="contact-row"><div class="contact-icon">in</div><div><strong>LinkedIn / Portofolio</strong><span contenteditable="true">David Purwanto</span></div></div>
+          </div>
+        </section>
+
+        <section class="card" id="keahlian">
+          <h2 class="section-title">Keahlian</h2>
+          <div class="skill-group"><div class="skill-label"><span contenteditable="true">Stock Analysis</span><span>90%</span></div><div class="track"><div class="fill" style="--level:90%"></div></div></div>
+          <div class="skill-group"><div class="skill-label"><span contenteditable="true">Microsoft Excel (Data Processing & Reporting)</span><span>85%</span></div><div class="track"><div class="fill" style="--level:85%"></div></div></div>
+          <div class="skill-group"><div class="skill-label"><span contenteditable="true">Power BI Dashboard</span><span>70%</span></div><div class="track"><div class="fill" style="--level:80%"></div></div></div>
+          <div class="skill-group"><div class="skill-label"><span contenteditable="true">Payroll Administration</span><span>90%</span></div><div class="track"><div class="fill" style="--level:90%"></div></div></div>
+          <div class="skill-group"><div class="skill-label"><span contenteditable="true">Inventory Management</span><span>90%</span></div><div class="track"><div class="fill" style="--level:90%"></div></div></div>
+          <div class="skill-group"><div class="skill-label"><span contenteditable="true">Administrative Operations</span><span>90%</span></div><div class="track"><div class="fill" style="--level:90%"></div></div></div>
+          <div class="skill-group"><div class="skill-label"><span contenteditable="true">AppSheet UI & UX Design</span><span>80%</span></div><div class="track"><div class="fill" style="--level:90%"></div></div></div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">Bahasa</h2>
+          <div class="tags">
+            <span class="tag" contenteditable="true">Bahasa Indonesia</span>
+            <span class="tag" contenteditable="true">Bahasa Inggris</span>
+            <span class="tag" contenteditable="true">Bahasa Arab</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">Karakter Pribadi</h2>
+          <div class="tags">
+            <span class="tag" contenteditable="true">Disiplin</span>
+            <span class="tag" contenteditable="true">Detail Oriented</span>
+            <span class="tag" contenteditable="true">Analytical Thinking</span>
+            <span class="tag" contenteditable="true">Bertanggung jawab</span>
+            <span class="tag" contenteditable="true">Problem Solver</span>
+            <span class="tag" contenteditable="true">Responsible </span>
+            <span class="tag" contenteditable="true">Adaptable</span>
+            <span class="tag" contenteditable="true">Continuous Learner</span>
+            <span class="tag" contenteditable="true">Integrity</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+       <footer class="footer"><span contenteditable="true">Created By : David Purwanto</span> · 26 November 2026.</footer>
+  </main>
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Kembali ke atas" title="Back to Top">↑</button>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    const backToTop = document.getElementById('backToTop');
+    const updateBackToTop = () => backToTop.classList.toggle('show', window.scrollY > 300);
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    updateBackToTop();
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
